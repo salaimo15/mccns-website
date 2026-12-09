@@ -819,6 +819,7 @@ a.cval { text-decoration: none } a.cval:hover { color: var(--red) }
         </div>
         <div class="ctrl">
           <button type="button" class="admin-btn" id="fl-edit" hidden>Edit fleet</button>
+          <button type="button" class="admin-btn" id="fl-add" hidden>+ Add yacht</button>
           <span class="count" id="fl-count"></span>
           <button type="button" id="fl-prev" aria-label="Previous yacht">←</button>
           <button type="button" id="fl-next" aria-label="Next yacht">→</button>
@@ -1562,9 +1563,10 @@ a.cval { text-decoration: none } a.cval:hover { color: var(--red) }
       window.addEventListener('resize', place); document.addEventListener('click', function () { requestAnimationFrame(place); }); document.addEventListener('animationend', place);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 60);
     })();
+    document.getElementById('fl-add').addEventListener('click', function () { openEditor('fleet', -1); });
     function setAdmin(on) {
       isOwner = on;
-      Object.keys(EDIT_BTN).forEach(function (k) { document.getElementById(EDIT_BTN[k]).hidden = !on; });
+      Object.keys(EDIT_BTN).forEach(function (k) { document.getElementById(EDIT_BTN[k]).hidden = !on; }); document.getElementById('fl-add').hidden = !on;
       document.getElementById('admin-link').textContent = on ? 'Sign out' : 'Admin';
       if (!on) Object.keys(EDIT_BTN).forEach(function (k) { editing[k] = false; var b = document.getElementById(EDIT_BTN[k]); b.setAttribute('aria-pressed', 'false'); b.textContent = EDIT_LABEL[k]; });
       render('fleet'); render('crew'); render('catalog');
